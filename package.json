@@ -1,0 +1,15 @@
+{
+  "name": "invoice-ap-coder",
+  "version": "1.0.05",
+  "productName": "Chris's Invoice Ninja",
+  "description": "Windows desktop app for AP coding invoice PDFs.",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "dependencies": {
+    "electron": "^31.7.7",
+    "pdf-lib": "^1.17.1",
+    "pdf-parse": "^1.1.1"
+  }
+}

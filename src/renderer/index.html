@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chris's Invoice Ninja</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <h1>Chris's Invoice Ninja</h1>
+        <p id="folderLabel">No invoice folder selected</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="signatureButton" type="button">Signature</button>
+        <button id="chooseFolderButton" type="button">Choose Folder</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="invoice-list">
+        <div class="panel-heading">
+          <h2>PDF Invoices</h2>
+          <span id="invoiceCount">0</span>
+        </div>
+        <div id="invoiceList" class="list-empty">Choose a folder to begin.</div>
+      </aside>
+
+      <section class="viewer-panel">
+        <div class="viewer-toolbar">
+          <strong id="selectedInvoiceName">No invoice selected</strong>
+        </div>
+        <embed id="pdfPreview" class="pdf-preview" type="application/pdf" />
+      </section>
+
+      <aside class="coding-panel">
+        <div class="tabs">
+          <button class="tab active" data-tab="code" type="button">Code</button>
+          <button class="tab" data-tab="history" type="button">History</button>
+        </div>
+
+        <section id="codeTab" class="tab-panel active">
+          <form id="codingForm">
+            <input id="company" name="company" type="hidden" />
+            <input id="invoiceNumber" name="invoiceNumber" type="hidden" />
+            <label>
+              GL code
+              <input id="glCode" name="glCode" required />
+            </label>
+            <label>
+              GL description
+              <input id="glDescription" name="glDescription" placeholder="e.g. linen, repairs, food purchases" />
+            </label>
+            <div id="suggestion" class="suggestion" hidden></div>
+            <button id="saveButton" type="submit" disabled>Stamp & Save PDF</button>
+          </form>
+          <div id="saveStatus" class="status"></div>
+        </section>
+
+        <section id="historyTab" class="tab-panel">
+          <input id="historySearch" class="history-search" placeholder="Search invoice or GL..." />
+          <div id="historyList" class="history-list"></div>
+        </section>
+      </aside>
+    </main>
+
+    <div id="signatureModal" class="modal-backdrop" hidden>
+      <section class="modal">
+        <h2>Signature Setup</h2>
+        <form id="signatureForm">
+          <label>
+            Signature text
+            <input id="signatureText" name="signatureText" placeholder="e.g. CJ Clayton" required />
+          </label>
+          <label>
+            Signature style
+            <select id="signatureStyle" name="signatureStyle">
+              <option value="timesItalic">Classic italic</option>
+              <option value="timesBoldItalic">Bold italic</option>
+              <option value="helveticaOblique">Modern italic</option>
+              <option value="courierOblique">Mono italic</option>
+            </select>
+          </label>
+          <div id="signaturePreview" class="signature-preview">Signature preview</div>
+          <button type="submit">Save Signature</button>
+          <div id="signatureStatus" class="status"></div>
+        </form>
+      </section>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
